@@ -3,9 +3,10 @@ FROM ghcr.io/sparfenyuk/mcp-proxy:v0.11.0
 ENV PATH="/usr/local/bin:$PATH" \
     UV_PYTHON_PREFERENCE=only-system
 
-RUN python3 -m ensurepip && \
-    pip install --no-cache-dir paper-search-mcp && \
-    apk add --no-cache caddy
+RUN apk add --no-cache caddy git && \
+    python3 -m ensurepip && \
+    pip install --no-cache-dir git+https://github.com/openags/paper-search-mcp.git@main && \
+    apk del git
 
 COPY Caddyfile /etc/caddy/Caddyfile
 COPY entrypoint.sh /usr/local/bin/entrypoint.sh
