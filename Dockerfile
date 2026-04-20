@@ -4,9 +4,13 @@ ENV PATH="/usr/local/bin:$PATH" \
     UV_PYTHON_PREFERENCE=only-system
 
 RUN python3 -m ensurepip && \
-    pip install --no-cache-dir paper-search-mcp
+    pip install --no-cache-dir paper-search-mcp && \
+    apk add --no-cache caddy
+
+COPY Caddyfile /etc/caddy/Caddyfile
+COPY entrypoint.sh /usr/local/bin/entrypoint.sh
+RUN chmod +x /usr/local/bin/entrypoint.sh
 
 EXPOSE 8080
 
-ENTRYPOINT ["catatonit", "--", "mcp-proxy"]
-CMD ["--host=0.0.0.0", "--port=8080", "--pass-environment", "--", "python3", "-m", "paper_search_mcp.server"]
+ENTRYPOINT ["catatonit", "--", "/usr/local/bin/entrypoint.sh"]
