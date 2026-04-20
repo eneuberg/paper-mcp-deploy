@@ -1,4 +1,4 @@
-FROM ghcr.io/sparfenyuk/mcp-proxy:v0.11.0-alpine
+FROM ghcr.io/sparfenyuk/mcp-proxy:v0.11.0
 
 RUN pip install --no-cache-dir paper-search-mcp
 
